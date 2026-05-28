@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>로봇 개가 움직여요 🤖🐾</title>
+  <meta name="description" content="초등학교 3학년 영어 수업 - 로봇 개에게 영어 명령어를 입력하여 움직여 보세요!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-badge">3학년 영어</div>
+      <h1 class="main-title">🤖 로봇 개가 움직여요 🐾</h1>
+      <p class="sub-title">명령어를 직접 입력해서 로봇 개를 움직여 보세요</p>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+    <div class="layout-grid">
+
+      <!-- ===== LEFT PANEL ===== -->
+      <section class="left-panel" aria-label="로봇 개 무대">
+
+        <!-- Stage -->
+        <div class="stage-wrapper">
+          <div class="stage" id="stage">
+
+            <!-- Ground -->
+            <div class="stage-ground"></div>
+
+            <!-- Stars / Decorations -->
+            <div class="star star-1">⭐</div>
+            <div class="star star-2">✨</div>
+            <div class="star star-3">⭐</div>
+
+            <!-- Door Object -->
+            <div class="door-container" id="doorContainer">
+              <div class="door-frame">
+                <div class="door-panel" id="doorPanel">
+                  <div class="door-window"></div>
+                  <div class="door-knob"></div>
+                  <div class="door-stripe"></div>
+                </div>
+              </div>
+              <div class="door-label">Door</div>
+            </div>
+
+            <!-- Robot Dog -->
+            <div class="robot-dog-wrapper" id="robotDogWrapper">
+
+              <!-- Speech Bubble -->
+              <div class="speech-bubble" id="speechBubble">
+                <span id="bubbleText">*Hi 👋</span>
+                <div class="bubble-tail"></div>
+              </div>
+
+              <!-- Robot Dog SVG -->
+              <div class="robot-dog" id="robotDog">
+                <!-- Body -->
+                <div class="dog-body">
+                  <!-- Head -->
+                  <div class="dog-head">
+                    <div class="dog-ear dog-ear-left"></div>
+                    <div class="dog-ear dog-ear-right"></div>
+                    <div class="dog-face">
+                      <div class="dog-eye dog-eye-left">
+                        <div class="dog-pupil"></div>
+                      </div>
+                      <div class="dog-eye dog-eye-right">
+                        <div class="dog-pupil"></div>
+                      </div>
+                      <div class="dog-nose"></div>
+                      <div class="dog-mouth"></div>
+                    </div>
+                    <div class="dog-antenna">
+                      <div class="antenna-ball"></div>
+                    </div>
+                  </div>
+
+                  <!-- Torso -->
+                  <div class="dog-torso">
+                    <div class="torso-panel">
+                      <div class="panel-light panel-light-1"></div>
+                      <div class="panel-light panel-light-2"></div>
+                      <div class="panel-screen"></div>
+                    </div>
+                    <!-- Tail -->
+                    <div class="dog-tail" id="dogTail"></div>
+                  </div>
+
+                  <!-- Front Legs -->
+                  <div class="dog-legs dog-legs-front">
+                    <div class="dog-leg dog-leg-fl" id="legFL">
+                      <div class="leg-upper"></div>
+                      <div class="leg-lower">
+                        <div class="leg-paw"></div>
+                      </div>
+                    </div>
+                    <div class="dog-leg dog-leg-fr" id="legFR">
+                      <div class="leg-upper"></div>
+                      <div class="leg-lower">
+                        <div class="leg-paw"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Back Legs -->
+                  <div class="dog-legs dog-legs-back">
+                    <div class="dog-leg dog-leg-bl" id="legBL">
+                      <div class="leg-upper"></div>
+                      <div class="leg-lower">
+                        <div class="leg-paw"></div>
+                      </div>
+                    </div>
+                    <div class="dog-leg dog-leg-br" id="legBR">
+                      <div class="leg-upper"></div>
+                      <div class="leg-lower">
+                        <div class="leg-paw"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+              <!-- End Robot Dog -->
+
+            </div>
+            <!-- End Robot Dog Wrapper -->
+
+          </div>
+          <!-- End Stage -->
+        </div>
+
+        <!-- Word Guide Tags -->
+        <div class="guide-section">
+          <p class="guide-label">💡 할 수 있는 말</p>
+          <div class="word-tags" role="list" aria-label="명령어 목록">
+            <span class="word-tag" role="listitem" data-word="sit" onclick="tryWord('sit')">sit</span>
+            <span class="word-tag" role="listitem" data-word="stand" onclick="tryWord('stand')">stand</span>
+            <span class="word-tag" role="listitem" data-word="jump" onclick="tryWord('jump')">jump</span>
+            <span class="word-tag" role="listitem" data-word="open" onclick="tryWord('open')">open</span>
+            <span class="word-tag" role="listitem" data-word="close" onclick="tryWord('close')">close</span>
+          </div>
+        </div>
+
+      </section>
+      <!-- End Left Panel -->
+
+      <!-- ===== RIGHT PANEL ===== -->
+      <section class="right-panel" aria-label="명령어 입력">
+
+        <div class="input-card">
+          <div class="input-card-header">
+            <div class="input-card-icon">🎤</div>
+            <h2 class="input-card-title">요청하고 싶은 말</h2>
+          </div>
+
+          <div class="input-hint">소문자로 입력해 보세요</div>
+
+          <!-- Word Meaning Display -->
+          <div class="meaning-display" id="meaningDisplay">
+            <span class="meaning-word" id="meaningWord"></span>
+            <span class="meaning-arrow">→</span>
+            <span class="meaning-text" id="meaningText"></span>
+          </div>
+
+          <div class="input-area">
+            <input
+              type="text"
+              id="commandInput"
+              class="command-input"
+              placeholder="*여기에 쓰세요"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              inputmode="text"
+              enterkeyhint="go"
+              aria-label="명령어 입력창"
+            />
+          </div>
+
+          <button class="action-button" id="actionButton" onclick="handleCommand()" aria-label="동작하기 버튼" style="touch-action: manipulation;">
+            <span class="button-icon">▶</span>
+            동작하기
+          </button>
+
+          <!-- Status Feedback -->
+          <div class="feedback-area" id="feedbackArea" aria-live="polite"></div>
+
+
+
+        </div>
+
+        <!-- Score & Progress -->
+        <div class="progress-card">
+          <div class="progress-header">
+            <span class="progress-title">🏆 오늘의 점수</span>
+            <span class="score-display" id="scoreDisplay">0점</span>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+          </div>
+          <div class="mastered-words" id="masteredWords">
+            <span class="mastered-placeholder">단어를 입력해서 점수를 올려보세요! 🚀</span>
+          </div>
+        </div>
+
+      </section>
+      <!-- End Right Panel -->
+
+    </div>
+    <!-- End Layout Grid -->
+
+    <!-- ===== LEARNING LOG ===== -->
+    <section class="log-section" aria-label="학습 로그">
+      <div class="log-header">
+        <h2 class="log-title">📝 나의 학습 로그</h2>
+        <div class="log-controls">
+          <span class="log-count-badge" id="logCountBadge">0개</span>
+          <button class="log-clear-btn" id="logClearBtn" onclick="clearLog()" aria-label="로그 초기화">초기화</button>
+        </div>
+      </div>
+      <div class="log-empty" id="logEmpty">
+        <div class="log-empty-icon">📋</div>
+        <p>아직 기록이 없어요. 명령어를 입력해 보세요!</p>
+      </div>
+      <div class="log-grid" id="logGrid" aria-label="학습 기록 목록"></div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p>🤖 로봇 개가 움직여요 | 초등학교 3학년 영어 수업 자료</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
